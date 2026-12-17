@@ -1,0 +1,52 @@
+{
+  "hash": "3629fa21",
+  "configHash": "b1b8f698",
+  "lockfileHash": "be987c0d",
+  "browserHash": "7795a3da",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "d89bf8b4",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "5aa5d013",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "eb645070",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "97191eac",
+      "needsInterop": false
+    },
+    "zone.js": {
+      "src": "../../../../../../../node_modules/zone.js/fesm2015/zone.js",
+      "file": "zone__js.js",
+      "fileHash": "02b0c0c3",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "common-hcTMRwML": {
+      "file": "common-hcTMRwML.js",
+      "isDynamicEntry": false
+    },
+    "core-Cn9HnaHM": {
+      "file": "core-Cn9HnaHM.js",
+      "isDynamicEntry": false
+    },
+    "from-DaMqRnHe": {
+      "file": "from-DaMqRnHe.js",
+      "isDynamicEntry": false
+    }
+  }
+}
