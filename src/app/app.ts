@@ -37,6 +37,35 @@ export type CulinaryArtworkKey =
 
 const INITIAL_RECIPES: Recipe[] = [
   
+  {
+    id: 'amazing-awesome-cool-soup',
+    title: 'Amazing Awesome Cool Soup',
+    category: 'Lunch',
+    prepTime: 61,
+    cookTime: 0,
+    servings: 1,
+    description: 'This soup is just a test entry but it is still pretty good!',
+    ingredients: [
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of milk.',
+      '1 cup of chopped up carrots'
+    ],
+    instructions: [
+      'Throw everything into the pot, and bring to a boil.',
+	  'Wait for 1 hour.',
+	  'Turn off the stove and wait 1 minute.',
+	  'Pour the soup into bowls and eat immediately as it is only good fresh.',
+
+    ],
+    artworkKey: 'bowl',
+    themeGradient: 'from-rose-100 via-purple-100 to-indigo-100',
+    imageUrl: 'https://media.istockphoto.com/id/1170460860/photo/moldy-soup-in-a-pot-poor-storage-concept-top-view-on-wooden-background-with-copy-space.jpg?s=612x612&w=0&k=20&c=3Z036t6RUiXJNulWNEybziV1iaSPYOI79pd6VHRsV_8=',
+    createdAt: Date.now() - 300000
+  },
+  
   
   {
     id: 'rec-berry-smoothie-bowl',
