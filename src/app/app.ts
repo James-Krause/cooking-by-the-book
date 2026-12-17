@@ -1784,6 +1784,7 @@ export class App {
     }
   }
 
+
   private toastTimeout: ReturnType<typeof setTimeout> | null = null;
 
   private showToast(message: string): void {
@@ -1796,3 +1797,6 @@ export class App {
     }, 2800);
   }
 }
+
+
+
