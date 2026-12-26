@@ -588,40 +588,6 @@ const STORAGE_FAVORITES_KEY = 'cooking_by_the_book_favorites_v2';
 const STORAGE_LANG_KEY = 'cooking_by_the_book_lang_v1';
 
 const INITIAL_RECIPES: Recipe[] = [
-<<<<<<< HEAD
-=======
-  
-  {
-    id: 'amazing-awesome-cool-soup',
-    title: 'Amazing Awesome Cool Soup',
-    category: 'Lunch',
-    prepTime: 61,
-    cookTime: 0,
-    servings: 1,
-    description: 'This soup is just a test entry but it is still pretty good!',
-    ingredients: [
-      '1 cup of water.',
-      '1 cup of water.',
-      '1 cup of water.',
-      '1 cup of water.',
-      '1 cup of milk.',
-      '1 cup of chopped up carrots'
-    ],
-    instructions: [
-      'Throw everything into the pot, and bring to a boil.',
-	  'Wait for 1 hour.',
-	  'Turn off the stove and wait 1 minute.',
-	  'Pour the soup into bowls and eat immediately as it is only good fresh.',
-
-    ],
-    artworkKey: 'bowl',
-    themeGradient: 'from-rose-100 via-purple-100 to-indigo-100',
-    imageUrl: 'https://media.istockphoto.com/id/1170460860/photo/moldy-soup-in-a-pot-poor-storage-concept-top-view-on-wooden-background-with-copy-space.jpg?s=612x612&w=0&k=20&c=3Z036t6RUiXJNulWNEybziV1iaSPYOI79pd6VHRsV_8=',
-    createdAt: Date.now() - 300000
-  },
-  
-  
->>>>>>> 5a228204f48d56c74f61b86ca0d18a94f0702e68
   {
     id: 'rec-berry-smoothie-bowl',
     title: 'Berry Oat Smoothie Bowl',
@@ -688,6 +654,7 @@ const INITIAL_RECIPES: Recipe[] = [
   },
 ];
 
+// Rest parameters: merge partial localized overrides into a base recipe
 function mergeRecipeTranslations(
   base: LocalizedRecipeFields,
   ...overrides: Array<Partial<LocalizedRecipeFields> | undefined>
@@ -1009,11 +976,6 @@ function mergeRecipeTranslations(
     textarea {
       font-family: inherit;
     }
-    input.ng-invalid.ng-touched,
-    select.ng-invalid.ng-touched,
-    textarea.ng-invalid.ng-touched {
-      border-color: #e11d48;
-    }
     [class*="hover:bg-white"]:hover { background-color: #ffffff; }
     [class*="hover:bg-stone-100"]:hover { background-color: #f5f5f4; }
     [class*="hover:bg-stone-200"]:hover { background-color: #e7e5e4; }
@@ -1270,12 +1232,6 @@ function mergeRecipeTranslations(
         <form [formGroup]="recipeForm" (ngSubmit)="saveRecipe()" class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4" (click)="$event.stopPropagation()">
           <h2 class="font-serif-display text-2xl font-bold">{{ editingRecipeId() ? t().editTitle : t().createTitle }}</h2>
 
-          @if (formSubmitAttempted() && recipeForm.invalid) {
-            <div class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-              Please fill in all required fields (title, description, and at least one ingredient and instruction).
-            </div>
-          }
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label class="block text-sm font-medium">
               {{ t().titleLabel }}
@@ -1355,19 +1311,8 @@ function mergeRecipeTranslations(
           </div>
 
           <div class="flex justify-end gap-2 pt-4 border-t border-[#F0E9DE]">
-            <button
-              type="button"
-              (click)="closeFormModal()"
-              class="px-4 py-2 rounded-xl border border-[#E5DDD0] bg-white text-stone-700 text-sm font-semibold hover:bg-[#FAF7F2] cursor-pointer"
-            >
-              {{ t().cancel }}
-            </button>
-            <button
-              type="submit"
-              class="px-5 py-2 rounded-xl bg-[#4A6B53] hover:bg-[#3D5945] text-white text-sm font-semibold shadow-sm cursor-pointer"
-            >
-              {{ t().save }}
-            </button>
+            <ion-button fill="outline" (click)="closeFormModal()">{{ t().cancel }}</ion-button>
+            <ion-button type="submit">{{ t().save }}</ion-button>
           </div>
         </form>
       </div>
@@ -1398,7 +1343,6 @@ export class App {
   readonly selectedRecipe = signal<Recipe | null>(null);
   readonly formModalOpen = signal(false);
   readonly editingRecipeId = signal<string | null>(null);
-  readonly formSubmitAttempted = signal(false);
   readonly toastMessage = signal<string | null>(null);
 
   readonly recipeForm: FormGroup;
@@ -1413,6 +1357,7 @@ export class App {
       if (cat !== 'All' && r.category !== cat) return false;
       if (favOnly && !favSet.has(r.id)) return false;
       if (!q) return true;
+      // Destructuring localized fields for search checks
       const { title, description, ingredients } = this.getRecipeText(r);
       return (
         title.toLowerCase().includes(q) ||
@@ -1470,11 +1415,13 @@ export class App {
     this.langMenuOpen.update((v) => !v);
   }
 
+  // Object destructuring on the language option parameter
   setLanguage({ code }: LanguageOption): void {
     this.currentLang.set(code);
     this.langMenuOpen.set(false);
   }
 
+  // Object destructuring for template summary metrics
   extractRecipeSummary({ prepTime, cookTime, servings }: Recipe) {
     return { prepTime, cookTime, servings };
   }
@@ -1499,6 +1446,7 @@ export class App {
     this.favoriteIds.update((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   }
 
+  // Rest parameters: batch-remove any number of favorite IDs
   removeFavoriteIds(...idsToRemove: string[]): void {
     const removeSet = new Set(idsToRemove);
     this.favoriteIds.update((ids) => ids.filter((id) => !removeSet.has(id)));
@@ -1521,7 +1469,6 @@ export class App {
 
   openCreateModal(): void {
     this.editingRecipeId.set(null);
-    this.formSubmitAttempted.set(false);
     this.ingredientsArray.clear();
     this.instructionsArray.clear();
     this.addIngredient();
@@ -1543,11 +1490,11 @@ export class App {
   openEditModal(recipe: Recipe): void {
     this.selectedRecipe.set(null);
     this.editingRecipeId.set(recipe.id);
-    this.formSubmitAttempted.set(false);
     this.ingredientsArray.clear();
     this.instructionsArray.clear();
     recipe.ingredients.forEach((i) => this.ingredientsArray.push(this.fb.control(i, Validators.required)));
     recipe.instructions.forEach((s) => this.instructionsArray.push(this.fb.control(s, Validators.required)));
+    // Destructuring recipe fields for form patch
     const {
       title,
       category,
@@ -1576,16 +1523,11 @@ export class App {
   closeFormModal(): void {
     this.formModalOpen.set(false);
     this.editingRecipeId.set(null);
-    this.formSubmitAttempted.set(false);
   }
 
   saveRecipe(): void {
-    this.formSubmitAttempted.set(true);
-    if (this.recipeForm.invalid) {
-      this.recipeForm.markAllAsTouched();
-      return;
-    }
-
+    if (this.recipeForm.invalid) return;
+    // Destructuring form value & rest of fields
     const {
       title,
       category,
@@ -1669,7 +1611,6 @@ export class App {
     }, 2400);
   }
 
-<<<<<<< HEAD
   private loadLanguage(): Language {
     try {
       const saved = localStorage.getItem(STORAGE_LANG_KEY) as Language | null;
@@ -1682,6 +1623,7 @@ export class App {
     try {
       const raw = localStorage.getItem(STORAGE_RECIPES_KEY);
       if (raw) {
+        // Array destructuring for quick non-empty check
         const [first, ...rest] = JSON.parse(raw) as Recipe[];
         if (first) return [first, ...rest];
       }
@@ -1700,21 +1642,3 @@ export class App {
     return [];
   }
 }
-=======
-
-  private toastTimeout: ReturnType<typeof setTimeout> | null = null;
-
-  private showToast(message: string): void {
-    this.toastMessage.set(message);
-    if (this.toastTimeout) {
-      clearTimeout(this.toastTimeout);
-    }
-    this.toastTimeout = setTimeout(() => {
-      this.toastMessage.set(null);
-    }, 2800);
-  }
-}
-
-
-
->>>>>>> 5a228204f48d56c74f61b86ca0d18a94f0702e68
