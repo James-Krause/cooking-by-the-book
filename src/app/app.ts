@@ -588,6 +588,40 @@ const STORAGE_FAVORITES_KEY = 'cooking_by_the_book_favorites_v2';
 const STORAGE_LANG_KEY = 'cooking_by_the_book_lang_v1';
 
 const INITIAL_RECIPES: Recipe[] = [
+<<<<<<< HEAD
+=======
+  
+  {
+    id: 'amazing-awesome-cool-soup',
+    title: 'Amazing Awesome Cool Soup',
+    category: 'Lunch',
+    prepTime: 61,
+    cookTime: 0,
+    servings: 1,
+    description: 'This soup is just a test entry but it is still pretty good!',
+    ingredients: [
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of water.',
+      '1 cup of milk.',
+      '1 cup of chopped up carrots'
+    ],
+    instructions: [
+      'Throw everything into the pot, and bring to a boil.',
+	  'Wait for 1 hour.',
+	  'Turn off the stove and wait 1 minute.',
+	  'Pour the soup into bowls and eat immediately as it is only good fresh.',
+
+    ],
+    artworkKey: 'bowl',
+    themeGradient: 'from-rose-100 via-purple-100 to-indigo-100',
+    imageUrl: 'https://media.istockphoto.com/id/1170460860/photo/moldy-soup-in-a-pot-poor-storage-concept-top-view-on-wooden-background-with-copy-space.jpg?s=612x612&w=0&k=20&c=3Z036t6RUiXJNulWNEybziV1iaSPYOI79pd6VHRsV_8=',
+    createdAt: Date.now() - 300000
+  },
+  
+  
+>>>>>>> 5a228204f48d56c74f61b86ca0d18a94f0702e68
   {
     id: 'rec-berry-smoothie-bowl',
     title: 'Berry Oat Smoothie Bowl',
@@ -1635,6 +1669,7 @@ export class App {
     }, 2400);
   }
 
+<<<<<<< HEAD
   private loadLanguage(): Language {
     try {
       const saved = localStorage.getItem(STORAGE_LANG_KEY) as Language | null;
@@ -1665,3 +1700,21 @@ export class App {
     return [];
   }
 }
+=======
+
+  private toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  private showToast(message: string): void {
+    this.toastMessage.set(message);
+    if (this.toastTimeout) {
+      clearTimeout(this.toastTimeout);
+    }
+    this.toastTimeout = setTimeout(() => {
+      this.toastMessage.set(null);
+    }, 2800);
+  }
+}
+
+
+
+>>>>>>> 5a228204f48d56c74f61b86ca0d18a94f0702e68
