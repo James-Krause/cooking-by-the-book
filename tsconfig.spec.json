@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "setup-jest.ts"
+  ]
+}

@@ -1,51 +1,61 @@
 {
-  "hash": "6fdd84a3",
-  "configHash": "b1b8f698",
-  "lockfileHash": "ea571ec2",
-  "browserHash": "d00f4226",
+  "hash": "7f483143",
+  "configHash": "d550065d",
+  "lockfileHash": "6ce019b3",
+  "browserHash": "86e2126e",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "b2d4c41a",
+      "fileHash": "c306c412",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "3a194aa3",
+      "fileHash": "458c2036",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "bf4ae5f3",
+      "fileHash": "799ca178",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "c43ea649",
+      "fileHash": "05fa6b6f",
+      "needsInterop": false
+    },
+    "jest-preset-angular/setup-env/zone": {
+      "src": "../../../../../../../node_modules/jest-preset-angular/setup-env/zone/index.mjs",
+      "file": "jest-preset-angular_setup-env_zone.js",
+      "fileHash": "14987159",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "b75b0b02",
+      "fileHash": "637946d0",
       "needsInterop": true
     }
   },
   "chunks": {
-    "common-hcTMRwML": {
-      "file": "common-hcTMRwML.js",
+    "_browser-chunk-BuPINsbO": {
+      "file": "_browser-chunk-BuPINsbO.js",
       "isDynamicEntry": false
     },
-    "core-Cn9HnaHM": {
-      "file": "core-Cn9HnaHM.js",
+    "common--VgdkSoD": {
+      "file": "common--VgdkSoD.js",
       "isDynamicEntry": false
     },
-    "from-DaMqRnHe": {
-      "file": "from-DaMqRnHe.js",
+    "core-D1MFfolj": {
+      "file": "core-D1MFfolj.js",
+      "isDynamicEntry": false
+    },
+    "from-B79Ioy_P": {
+      "file": "from-B79Ioy_P.js",
       "isDynamicEntry": false
     }
   }

@@ -8,6 +8,9 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
+
+
 
 export type RecipeCategory = 'Breakfast' | 'Lunch' | 'Dinner' | 'Dessert';
 export type Language = 'en' | 'es' | 'fr' | 'sv' | 'ru' | 'de' | 'hu';
@@ -1527,7 +1530,7 @@ export class App {
 
   saveRecipe(): void {
     if (this.recipeForm.invalid) return;
-    // Destructuring form value & rest of fields
+    //destructuring form value & rest of fields
     const {
       title,
       category,
@@ -1623,7 +1626,7 @@ export class App {
     try {
       const raw = localStorage.getItem(STORAGE_RECIPES_KEY);
       if (raw) {
-        // Array destructuring for quick non-empty check
+        // array destructuring
         const [first, ...rest] = JSON.parse(raw) as Recipe[];
         if (first) return [first, ...rest];
       }
